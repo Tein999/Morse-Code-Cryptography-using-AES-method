@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Morse Code Encryption Decryption Using Eye Blink</title>
+	<style>
+		:root { 
+			--bg-primary: #000000; 
+			--bg-secondary: #1a1a1a; 
+			--bg-tertiary: #2a2a2a; 
+			--accent-green: #ffffff; 
+			--accent-red: #ffffff; 
+			--accent-blue: #ffffff; 
+			--text-primary: #ffffff; 
+			--text-secondary: #cccccc; 
+			--text-muted: #888888;
+			--border: #444444;
+			--glow: rgba(255, 255, 255, 0.1);
+		}
+		
+		* { box-sizing: border-box; }
+		
+		body { 
+			margin: 0; 
+			font-family: 'Courier New', 'Consolas', monospace; 
+			background: #000000;
+			color: var(--text-primary);
+			overflow-x: hidden;
+		}
+		
+		.container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+		
+		h1 { 
+			color: var(--text-primary); 
+			text-align: center; 
+			font-size: 36px; 
+			margin: 0 0 10px; 
+			font-weight: bold;
+			letter-spacing: 2px;
+		}
+		
+		.subtitle { 
+			text-align: center; 
+			color: var(--text-secondary); 
+			margin-bottom: 30px; 
+			font-size: 14px;
+			letter-spacing: 1px;
+		}
+		
+		.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+		
+		.card { 
+			background: var(--bg-secondary); 
+			border-radius: 8px; 
+			border: 1px solid var(--border);
+			box-shadow: 0 0 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+			overflow: hidden;
+			position: relative;
+		}
+		
+		.card::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 2px;
+			background: var(--text-primary);
+		}
+		
+		.card h3 { 
+			margin: 0; 
+			padding: 15px 20px; 
+			background: var(--bg-tertiary); 
+			color: var(--text-primary); 
+			font-size: 16px;
+			font-weight: bold;
+			letter-spacing: 1px;
+			border-bottom: 1px solid var(--border);
+		}
+		
+		.section { padding: 20px; }
+		
+		textarea { 
+			width: 100%; 
+			min-height: 120px; 
+			border: 1px solid var(--border); 
+			border-radius: 4px; 
+			padding: 15px; 
+			font-size: 14px; 
+			font-family: 'Courier New', monospace;
+			outline: none; 
+			background: var(--bg-primary); 
+			color: var(--text-primary);
+			resize: vertical;
+			transition: border-color 0.3s ease, box-shadow 0.3s ease;
+		}
+		
+		textarea:focus {
+			border-color: var(--text-primary);
+			box-shadow: 0 0 10px var(--glow);
+		}
+		
+		input[type="text"], input[type="range"] {
+			background: var(--bg-primary);
+			border: 1px solid var(--border);
+			color: var(--text-primary);
+			font-family: 'Courier New', monospace;
+		}
+		
+		input[type="range"] {
+			-webkit-appearance: none;
+			appearance: none;
+			height: 6px;
+			background: var(--bg-tertiary);
+			outline: none;
+			border-radius: 3px;
+		}
+		
+		input[type="range"]::-webkit-slider-thumb {
+			-webkit-appearance: none;
+			appearance: none;
+			width: 18px;
+			height: 18px;
+			background: var(--text-primary);
+			cursor: pointer;
+			border-radius: 50%;
+			box-shadow: 0 0 10px var(--glow);
+		}
+		
+		input[type="range"]::-moz-range-thumb {
+			width: 18px;
+			height: 18px;
+			background: var(--text-primary);
+			cursor: pointer;
+			border-radius: 50%;
+			border: none;
+			box-shadow: 0 0 10px var(--glow);
+		}
+		
+		input[type="text"]:focus {
+			border-color: var(--text-primary);
+			box-shadow: 0 0 10px var(--glow);
+		}
+		
+		.input-row { margin-top: 15px; display: flex; gap: 12px; }
+		
+		button {
+			border: none;
+			padding: 12px 20px;
+			border-radius: 4px;
+			cursor: pointer;
+			font-family: 'Courier New', monospace;
+			font-size: 12px;
+			font-weight: bold;
+			letter-spacing: 1px;
+			text-transform: uppercase;
+			transition: all 0.3s ease;
+			position: relative;
+			overflow: hidden;
+		}
+		
+		button::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: -100%;
+			width: 100%;
+			height: 100%;
+			background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+			transition: left 0.5s ease;
+		}
+		
+		button:hover::before {
+			left: 100%;
+		}
+		
+		button.primary { 
+			background: var(--bg-tertiary); 
+			color: var(--text-primary); 
+			border: 1px solid var(--text-primary);
+			box-shadow: none;
+		}
+
+		button.primary:hover {
+			background: var(--text-primary);
+			color: var(--bg-primary);
+			box-shadow: 0 0 15px var(--glow);
+			transform: translateY(-2px);
+		}
+
+		button.secondary { 
+			background: var(--bg-primary); 
+			color: var(--text-primary); 
+			border: 1px solid var(--text-primary);
+		}
+
+		button.secondary:hover {
+			background: var(--text-primary);
+			color: var(--bg-primary);
+			box-shadow: 0 0 15px var(--glow);
+			transform: translateY(-2px);
+		}
+
+		
+		button:active {
+			transform: translateY(0) scale(0.98);
+			transition: transform 0.1s ease;
+		}
+		
+		.controls { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; align-items: center; }
+		
+		.controls label {
+			color: var(--text-secondary);
+			font-size: 12px;
+			font-weight: bold;
+			margin-right: 5px;
+		}
+		
+		.outputs .stat { 
+			flex: 1; 
+			background: var(--bg-tertiary); 
+			border: 1px solid var(--border); 
+			border-radius: 4px; 
+			padding: 15px; 
+			text-align: center;
+			position: relative;
+		}
+		
+		.outputs .stat::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 1px;
+			background: var(--text-primary);
+		}
+		
+		.outputs { display: flex; gap: 15px; margin-top: 20px; }
+		
+		.copy { 
+			float: right; 
+			font-size: 12px; 
+			color: var(--text-secondary); 
+			cursor: pointer; 
+			text-decoration: underline;
+		}
+		
+		.copy:hover {
+			color: var(--text-primary);
+		}
+		
+		.video { 
+			width: 100%; 
+			background: var(--bg-primary); 
+			border-radius: 4px; 
+			border: 1px solid var(--border); 
+			overflow: hidden;
+			position: relative;
+		}
+		
+		.video::before {
+			content: 'CAMERA FEED';
+			position: absolute;
+			top: 10px;
+			left: 10px;
+			background: rgba(0, 0, 0, 0.7);
+			color: var(--text-primary);
+			padding: 5px 10px;
+			font-size: 10px;
+			font-weight: bold;
+			letter-spacing: 1px;
+			z-index: 10;
+		}
+		
+		.video img { width: 100%; display: block; }
+		
+		.badge {
+			background: var(--bg-tertiary);
+			color: var(--text-secondary);
+			padding: 8px 12px;
+			border-radius: 4px;
+			font-size: 11px;
+			border: 1px solid var(--border);
+		}
+		
+	</style>
+</head>
+<body>
+	<div class="container">
+  		<h1>Morse Code Encryption Decryption Using Eye Blink</h1>
+  		<p class="subtitle">Convert text to morse code and encrypt using eye blink detection</p>
+
+  		<!-- ✅ 1st Row -->
+  		<div class="grid">
+    		<!-- Eye Blink Detection -->
+    		<div class="card">
+      			<h3>Eye Blink Detection</h3>
+      			<div class="section">
+        			<div class="controls">
+          				<button class="primary" onclick="startCam()">Start Camera</button>
+          				<button class="secondary" onclick="stopCam()">Stop Camera</button>
+          				<button class="primary" onclick="startRec()">Start Recording</button>
+          				<button class="secondary" onclick="stopRec()">Stop Recording</button>
+          				<button class="secondary" onclick="clearRec()">Clear</button>
+        			</div>
+        		<div class="controls">
+          			<label>EAR Threshold</label>
+          			<input type="range" id="ear" min="100" max="450" value="250" oninput="applyThresh()" />
+          			<label>Short (ms)</label>
+          			<input type="range" id="short" min="100" max="800" value="300" oninput="applyThresh()" />
+          			<label>Long (ms)</label>
+          			<input type="range" id="long" min="400" max="1500" value="800" oninput="applyThresh()" />
+        		</div>
+        		<div class="video" style="margin-top:15px;">
+          			<img id="stream" src="" alt="Camera feed" />
+        		</div>
+        		<div class="badge" style="margin-top:10px;">Eye tracking active - Blink detection enabled</div>
+      		</div>
+    	</div>
+
+    	<!-- Text & Morse Code -->
+    	<div class="card">
+      		<h3>Text & Morse Code</h3>
+      		<div class="section">
+        		<label>Plain Text</label>
+        		<textarea id="plainText" placeholder="Enter your message here..."></textarea>
+        		<div class="input-row">
+          			<button class="secondary" onclick="clearAll()">Clear</button>
+        		</div>
+        		<label style="margin-top:18px; display:block;">Morse Code</label>
+        		<textarea id="morseText" placeholder=".- / -... (dots, dashes, spaces)"></textarea>
+      		</div>
+    	</div>
+  		</div>
+
+  		<!-- ✅ 2nd Row -->
+  		<div class="grid" style="margin-top:30px;">
+    		<!-- AES Key Generation / Encryption -->
+    		<div class="card">
+      			<h3>AES Key Generation</h3>
+      			<div class="section">
+        			<input id="encKey" placeholder="Enter or generate AES key..."
+					style="width:100%; padding:12px; border:1px solid var(--border); border-radius:4px; background: var(--bg-primary); color: var(--text-primary); font-family: 'Courier New', monospace;" />
+        			<div class="controls">
+          				<button class="primary" onclick="genKey()">Generate Key</button>
+          				<button class="secondary" onclick="encryptMorse()">Encrypt</button>
+        			</div>
+      			</div>
+    		</div>
+
+    		<!-- Output Box -->
+    		<div class="card">
+      		<h3>Output</h3>
+      			<div class="section">
+        			<div>
+          				<div>Morse Code Output <span class="copy" onclick="copy('#morseOut')">Copy</span></div>
+          				<textarea id="morseOut" placeholder="Morse code output..."></textarea>
+        			</div>
+        			<div style="margin-top:20px;">
+          				<div>Encrypted Output <span class="copy" onclick="copy('#cipherOut')">Copy</span></div>
+          				<textarea id="cipherOut" placeholder="Encrypted text will appear here..."></textarea>
+        			</div>
+      			</div>
+    		</div>
+  		</div>
+
+  		<!-- ✅ 3rd Row -->
+  		<div class="grid" style="margin-top:30px;">
+    		<!-- Decryption -->
+    		<div class="card" style="grid-column: 1 / span 2;">
+      			<h3>Decryption</h3>
+      			<div class="section">
+        			<label>Encrypted Text</label>
+        			<textarea id="encInput" placeholder="Paste encrypted text here..."></textarea>
+        			<label>Decryption Key</label>
+        			<input type="text" id="decKey" placeholder="Enter the same AES key" />
+        			<button class="primary" onclick="decryptMorse()">Decrypt</button>
+        			<label>Decrypted Output</label>
+        			<textarea id="decOutput" readonly></textarea>
+      			</div>
+    		</div>
+  		</div>
+	</div>
+
+	
+	<script>
+	
+	async function post(url, body){
+		const res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+		return res.json();
+	}
+	
+	function copy(sel){ 
+		const el = document.querySelector(sel); 
+		el.select(); 
+		document.execCommand('copy');
+		// Add visual feedback
+		const originalText = el.value;
+		el.value = 'COPIED TO CLIPBOARD';
+		setTimeout(() => {
+			el.value = originalText;
+		}, 1000);
+	}
+	
+	function clearAll(){ 
+		document.getElementById('plainText').value=''; 
+		document.getElementById('morseText').value=''; 
+		document.getElementById('morseOut').value=''; 
+		document.getElementById('cipherOut').value=''; 
+		setStats(0,0,0); 
+	}
+	
+	function setStats(c,m,t){ 
+		document.getElementById('statChars').textContent=c; 
+		document.getElementById('statMorse').textContent=m; 
+		document.getElementById('statTime').textContent=t+'ms'; 
+	}
+	async function encryptMorse(){ 
+		try {
+			const m = document.getElementById('morseText').value||document.getElementById('morseOut').value||''; 
+			const k = document.getElementById('encKey').value||null; 
+			if (!m.trim()) {
+				alert('Please enter morse code to encrypt');
+				return;
+			}
+			const r = await post('/api/encrypt', { morse:m, key:k }); 
+			document.getElementById('cipherOut').value=r.cipher||''; 
+			document.getElementById('statTime').textContent=r.time_ms+'ms';
+		} catch (error) {
+			console.error('Encryption error:', error);
+			alert('Encryption failed: ' + error.message);
+		}
+	}
+
+	async function decryptMorse() {
+		const body = {
+			cipher: document.getElementById("encInput").value, // 🔄 use "cipher" not "data"
+			key: document.getElementById("decKey").value
+		};
+		const resp = await post("/api/decrypt", body);
+		document.getElementById("decOutput").value = resp.text || "Error decrypting!";
+	}
+
+	
+	function genKey(){ 
+		const a = crypto.getRandomValues(new Uint8Array(16)); 
+		document.getElementById('encKey').value = Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join('');
+		// Add visual feedback
+		const keyField = document.getElementById('encKey');
+		keyField.style.borderColor = 'var(--text-primary)';
+		setTimeout(() => {
+			keyField.style.borderColor = 'var(--border)';
+		}, 1000);
+	}
+async function startCam(){ 
+	try {
+		await post('/api/camera/start', {}); 
+		document.getElementById('stream').src='/stream?'+Date.now();
+		console.log('Camera activated');
+	} catch (error) {
+		console.error('Camera activation failed:', error);
+		alert('Camera activation failed: ' + error.message);
+	}
+}
+
+async function stopCam(){ 
+	try {
+		await post('/api/camera/stop', {}); 
+		document.getElementById('stream').src='';
+		console.log('Camera deactivated');
+	} catch (error) {
+		console.error('Camera deactivation failed:', error);
+	}
+}
+
+// Blink recording controls
+async function startRec(){ 
+	try {
+		await post('/api/record/start', {}); 
+		pollStatus();
+		console.log('Recording started');
+	} catch (error) {
+		console.error('Recording start failed:', error);
+		alert('Recording start failed: ' + error.message);
+	}
+}
+
+async function stopRec(){ 
+	try {
+		await post('/api/record/stop', {}); 
+		console.log('Recording stopped');
+	} catch (error) {
+		console.error('Recording stop failed:', error);
+	}
+}
+
+async function clearRec(){ 
+	try {
+		await post('/api/record/clear', {}); 
+		await pollStatus();
+		console.log('Data cleared');
+	} catch (error) {
+		console.error('Clear data failed:', error);
+	}
+}
+
+let statusTimer;
+async function pollStatus(){
+	if(statusTimer) clearInterval(statusTimer);
+	statusTimer = setInterval(async ()=>{
+		const s = await fetch('/api/status').then(r=>r.json());
+		if(s.morse!==undefined){ document.getElementById('morseText').value = s.morse; document.getElementById('morseOut').value = s.morse; }
+		if(s.text!==undefined){ document.getElementById('plainText').value = s.text; }
+		if(s.ear_threshold){ document.getElementById('ear').value = Math.round(s.ear_threshold*1000); }
+		if(s.short_ms){ document.getElementById('short').value = s.short_ms; }
+		if(s.long_ms){ document.getElementById('long').value = s.long_ms; }
+		setStats((document.getElementById('plainText').value||'').length, (document.getElementById('morseOut').value||'').length, parseInt(document.getElementById('statTime').textContent)||0);
+	}, 300);
+}
+
+async function applyThresh(){
+	const ear = parseInt(document.getElementById('ear').value)/1000.0;
+	const short_ms = parseInt(document.getElementById('short').value);
+	const long_ms = parseInt(document.getElementById('long').value);
+	await post('/api/thresholds', { ear_threshold: ear, short_ms, long_ms });
+}
+	</script>
+</body>
+</html>
