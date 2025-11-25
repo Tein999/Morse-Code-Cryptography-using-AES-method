@@ -349,28 +349,44 @@
           				<button class="secondary" onclick="encryptMorse()">Encrypt</button>
         			</div>
       			</div>
+
     		</div>
 
-    		<!-- Output Box -->
     		<div class="card">
-      		<h3>Output</h3>
-      			<div class="section">
+    			<h3>Output</h3>
+    			<div class="section">
+
+        			<!-- Morse Output -->
         			<div>
-          				<div>Morse Code Output <span class="copy" onclick="copy('#morseOut')">Copy</span></div>
-          				<textarea id="morseOut" placeholder="Morse code output..."></textarea>
+            			<div>Morse Code Output <span class="copy" onclick="copy('#morseOut')">Copy</span></div>
+            			<textarea id="morseOut" placeholder="Morse code output..."></textarea>
         			</div>
+
         			<div style="margin-top:20px;">
-          				<div>Encrypted Output <span class="copy" onclick="copy('#cipherOut')">Copy</span></div>
-          				<textarea id="cipherOut" placeholder="Encrypted text will appear here..."></textarea>
+            			<div>Encrypted Output <span class="copy" onclick="copy('#cipherOut')">Copy</span></div>
+            			<textarea id="cipherOut" placeholder="Encrypted text will appear here..."></textarea>
         			</div>
-      			</div>
+        			<div class="outputs" style="margin-top:20px;">
+            		<div class="stat">
+                		<div id="statChars" style="font-size:24px; font-weight:700; color: var(--text-primary);">0</div>
+                		<div style="color: var(--text-secondary); font-size: 11px;">Characters</div>
+            		</div>
+            		<div class="stat">
+                		<div id="statMorse" style="font-size:24px; font-weight:700; color: var(--text-primary);">0</div>
+                		<div style="color: var(--text-secondary); font-size: 11px;">Morse Length</div>
+            		</div>
+            		<div class="stat">
+                		<div id="statTime" style="font-size:24px; font-weight:700; color: var(--text-primary);">0ms</div>
+                		<div style="color: var(--text-secondary); font-size: 11px;">Process Time</div>
+            		</div>
+        		</div>
     		</div>
-  		</div>
+		</div>
 
   		<!-- ✅ 3rd Row -->
-  		<div class="grid" style="margin-top:30px;">
+		<div class="card" style="margin-top:30px; width:100%; grid-column: 1 / span 2;">
     		<!-- Decryption -->
-    		<div class="card" style="grid-column: 1 / span 2;">
+    		<!-- <div class="card" style="display: block;"> -->
       			<h3>Decryption</h3>
       			<div class="section">
         			<label>Encrypted Text</label>
